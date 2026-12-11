@@ -25,6 +25,7 @@ const (
 	generateELReport         = "%s/documents/machine/permits/el/report/generate"
 	generateELV2Report       = "%s/documents/machine/permits/elv2/report/generate"
 	generateEL1090Report     = "%s/documents/machine/permits/el1090/report/generate"
+	generateELV3Report       = "%s/documents/machine/permits/elv3/report/generate"
 	generatePCReport         = "%s/documents/machine/permits/pc/report/generate"
 	generatePCCertificate    = "%s/documents/machine/permits/pc/cert/generate"
 	generateCSReport         = "%s/documents/machine/permits/cs/report/generate"
@@ -151,6 +152,10 @@ func GenerateELV2Report(tk string, permitMasterId intstring.IntString) (string, 
 
 func GenerateEL1090Report(tk string, permitMasterId intstring.IntString) (string, error) {
 	return generatePermitType(tk, generateEL1090Report, permitMasterId, true)
+}
+
+func GenerateELV3Report(tk string, permitMasterId intstring.IntString) (string, error) {
+	return generatePermitType(tk, generateELV3Report, permitMasterId, true)
 }
 
 func GeneratePCReport(tk string, permitMasterId intstring.IntString) (string, error) {

@@ -19,6 +19,7 @@ const (
 	getOneELPermit                = "%s/permits/el/%s"
 	getOneELV2Permit              = "%s/permits/elv2/%s"
 	getOneEL1090Permit            = "%s/permits/el1090/%s"
+	getOneELV3Permit              = "%s/permits/elv3/%s"
 	getOneEFPermit                = "%s/permits/ef/%s"
 	getOneLA                      = "%s/plant/equip/LA/detail"
 	getAllPermits                 = "%s/permits/internal/all"
@@ -182,6 +183,27 @@ func GetOneELV2Permit(tk string, permitMasterId intstring.IntString) (*ELV2Permi
 	}{}
 	client := common.NewResty()
 	result, err := client.R().SetAuthToken(tk).Get(fmt.Sprintf(getOneELV2Permit, apis.V().GetString(apiMachineMdlUrlBase), permitMasterId))
+	if err != nil {
+		return nil, err
+	}
+	if !result.IsSuccess() {
+		return nil, fmt.Errorf("machine module returned status code: %d", result.StatusCode())
+	}
+	err = json.Unmarshal(result.Body(), &resp)
+	if err != nil {
+		return nil, err
+	}
+	return resp.Payload, err
+}
+
+// GetOneELV3Permit fetches the full ELV3 permit display payload from the
+// machine module, used by the document module to render the report.
+func GetOneELV3Permit(tk string, permitMasterId intstring.IntString) (*ELV3Permit, error) {
+	resp := struct {
+		Payload *ELV3Permit `json:"payload"`
+	}{}
+	client := common.NewResty()
+	result, err := client.R().SetAuthToken(tk).Get(fmt.Sprintf(getOneELV3Permit, apis.V().GetString(apiMachineMdlUrlBase), permitMasterId))
 	if err != nil {
 		return nil, err
 	}

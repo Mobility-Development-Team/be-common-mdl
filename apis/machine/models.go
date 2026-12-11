@@ -603,6 +603,50 @@ type (
 	}
 	// EL1090 materials handled via checklist template
 
+	// ELV3Permit is the ELV3 (Permit to Lift V3) display payload served by
+	// the machine module and consumed by the document module report.
+	ELV3Permit struct {
+		MasterPermit
+		// Section I - general lifting information
+		WorkLocation        *string `json:"workLocation"`
+		WorkDescription     *string `json:"workDescription"`
+		CraneType           *string `json:"craneType"`
+		CraneTypeRemark     *string `json:"craneTypeRemark"`
+		CraneModel          *string `json:"craneModel"`
+		CraneSerialNo       *string `json:"craneSerialNo"`
+		MethodStmtRefNo     *string `json:"methodStmtRefNo"`
+		JhaRefNo            *string `json:"jhaRefNo"`
+		// Section I - hook loads and distances
+		MainHookMaxWeight   *float64 `json:"mainHookMaxWeight"`
+		MainHookSwl         *float64 `json:"mainHookSwl"`
+		AuxHookMaxWeight    *float64 `json:"auxHookMaxWeight"`
+		AuxHookSwl          *float64 `json:"auxHookSwl"`
+		LiftDistance        *float64 `json:"liftDistance"`
+		SlopeDistance       *float64 `json:"slopeDistance"`
+		NoSlopeFlag         *int     `json:"noSlopeFlag"`
+		OutriggerFlag       *string  `json:"outriggerFlag"`
+		LiftCategory        *string  `json:"liftCategory"`
+		// Split date/time strings
+		WorkDurationFromDate string             `json:"workDurationFromDate"`
+		WorkDurationFromTime string             `json:"workDurationFromTime"`
+		WorkDurationToDate   string             `json:"workDurationToDate"`
+		WorkDurationToTime   string             `json:"workDurationToTime"`
+		InForceFromDate      string             `json:"inForceFromDate"`
+		InForceFromTime      string             `json:"inForceFromTime"`
+		Applicant            *ApplicantDisplay  `json:"applicant"`
+		LiftingWorkers       []PermitCommonWorker `json:"liftingWorkers"`
+		LiftingGears         []ELV3LiftingGear    `json:"liftingGears"`
+	}
+
+	ELV3LiftingGear struct {
+		model.Model
+		GearCategory *string             `json:"gearCategory"`
+		FormNo       *string             `json:"formNo"`
+		GearId       *string             `json:"gearId"`
+		Swl          *float64            `json:"swl"`
+		PermitLiftId intstring.IntString `json:"permitLiftId"`
+	}
+
 	LiftingGear struct {
 		model.Model
 		LgType         *string             `json:"lgType"`
